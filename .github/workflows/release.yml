@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: json, mbstring, pdo, pdo_sqlite
+          coverage: none
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Install development dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Run tests
+        run: composer test
+
+      - name: Install production dependencies
+        run: |
+          rm -rf vendor
+          composer install --no-dev --optimize-autoloader --classmap-authoritative --no-interaction --no-progress
+
+      - name: Build release package
+        run: |
+          rm -rf dist
+          mkdir -p dist/database
+          cp -a public src templates vendor dist/
+          cp composer.json composer.lock README.md LICENSE install.sh start.sh dist/
+          touch dist/database/.gitkeep
+          tar -czf todo-api.tar.gz -C dist .
+          sha256sum todo-api.tar.gz > todo-api.tar.gz.sha256
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            todo-api.tar.gz \
+            todo-api.tar.gz.sha256 \
+            install.sh \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes \
+            --verify-tag

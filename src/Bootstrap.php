@@ -21,7 +21,10 @@ final class Bootstrap
     {
         $app = AppFactory::create();
         $controller = new TaskController(new TaskRepository($pdo));
+        $home = new HomeController(__DIR__ . '/../templates/index.html');
 
+        $app->get('/', [$home, 'index']);
+        $app->get('/health', [$home, 'health']);
         $app->get('/tasks', [$controller, 'index']);
         $app->get('/tasks/{id:[0-9]+}', [$controller, 'show']);
         $app->post('/tasks', [$controller, 'store']);

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Interface simples para a To-Do API REST em PHP, Slim Framework e SQLite.">
+    <title>To-Do API</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/assets/style.css">
+    <script src="/assets/app.js" defer></script>
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">PHP 8 + Slim Framework + SQLite</p>
+                <h1>To-Do API</h1>
+                <p class="hero__text">
+                    Uma interface simples que conversa com a API REST usando os mesmos endpoints
+                    <code>/tasks</code>.
+                </p>
+            </div>
+            <a class="button button--ghost" href="/tasks" target="_blank" rel="noreferrer">
+                Ver JSON da API
+            </a>
+        </header>
+
+        <main class="layout">
+            <section class="panel panel--form" aria-labelledby="new-task-title">
+                <div class="panel__header">
+                    <h2 id="new-task-title">Nova tarefa</h2>
+                    <p>Preencha os campos e adicione à sua lista.</p>
+                </div>
+
+                <form id="task-form" class="form" novalidate>
+                    <div class="field">
+                        <label for="title">Título <span aria-hidden="true">*</span></label>
+                        <input id="title" name="title" type="text" maxlength="120" required
+                               placeholder="Ex.: Estudar Slim Framework" autocomplete="off">
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="priority">Prioridade</label>
+                            <select id="priority" name="priority">
+                                <option value="low">Baixa</option>
+                                <option value="medium" selected>Média</option>
+                                <option value="high">Alta</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="due_date">Prazo</label>
+                            <input id="due_date" name="due_date" type="date">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="description">Descrição</label>
+                        <textarea id="description" name="description" maxlength="2000" rows="3"
+                                  placeholder="Detalhes opcionais (até 2000 caracteres)"></textarea>
+                    </div>
+
+                    <div id="form-feedback" class="feedback" role="alert" hidden></div>
+
+                    <button id="submit-button" class="button button--primary" type="submit">
+                        Adicionar tarefa
+                    </button>
+                </form>
+            </section>
+
+            <section class="panel panel--list" aria-labelledby="tasks-title">
+                <div class="panel__header panel__header--row">
+                    <div>
+                        <h2 id="tasks-title">Minhas tarefas</h2>
+                        <p id="task-count" class="muted">Carregando...</p>
+                    </div>
+                    <button id="refresh-button" class="button button--secondary" type="button">
+                        Atualizar
+                    </button>
+                </div>
+
+                <div class="filters" aria-label="Filtros">
+                    <div class="field">
+                        <label for="filter-status">Status</label>
+                        <select id="filter-status">
+                            <option value="">Todos</option>
+                            <option value="pending">Pendente</option>
+                            <option value="in_progress">Em andamento</option>
+                            <option value="done">Concluída</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="filter-priority">Prioridade</label>
+                        <select id="filter-priority">
+                            <option value="">Todas</option>
+                            <option value="low">Baixa</option>
+                            <option value="medium">Média</option>
+                            <option value="high">Alta</option>
+                        </select>
+                    </div>
+                    <button id="clear-filters" class="button button--link" type="button">
+                        Limpar filtros
+                    </button>
+                </div>
+
+                <div id="list-feedback" class="feedback" role="alert" hidden></div>
+
+                <div id="task-list" class="task-list" aria-live="polite"></div>
+
+                <p id="empty-state" class="empty-state" hidden>
+                    Nenhuma tarefa encontrada. Adicione uma tarefa ou ajuste os filtros.
+                </p>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>API REST: <a href="/tasks" target="_blank" rel="noreferrer">/tasks</a></span>
+            <span>Saúde: <a href="/health" target="_blank" rel="noreferrer">/health</a></span>
+        </footer>
+    </div>
+
+    <template id="task-template">
+        <article class="task">
+            <div class="task__top">
+                <h3 class="task__title"></h3>
+                <span class="badge badge--priority"></span>
+            </div>
+            <p class="task__description"></p>
+            <div class="task__meta">
+                <div class="task__status-wrap">
+                    <label class="task__label">Status</label>
+                    <select class="task__status">
+                        <option value="pending">Pendente</option>
+                        <option value="in_progress">Em andamento</option>
+                        <option value="done">Concluída</option>
+                    </select>
+                </div>
+                <span class="task__due"></span>
+            </div>
+            <div class="task__actions">
+                <button class="button button--danger task__delete" type="button">Remover</button>
+            </div>
+        </article>
+    </template>
+
+    <noscript>
+        <p class="noscript">
+            Ative o JavaScript para usar a interface. A API continua disponível em
+            <a href="/tasks">/tasks</a>.
+        </p>
+    </noscript>
+</body>
+</html>
