@@ -1,0 +1,39 @@
+{
+    "name": "alfos-dev/todo-api",
+    "description": "API REST de lista de tarefas com prioridades e filtros (Slim Framework)",
+    "type": "project",
+    "license": "MIT",
+    "keywords": ["api", "rest", "slim", "sqlite", "todo"],
+    "homepage": "https://github.com/Alfos-dev/todo-api",
+    "support": {
+        "issues": "https://github.com/Alfos-dev/todo-api/issues"
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-pdo": "*",
+        "ext-pdo_sqlite": "*",
+        "slim/slim": "^4.14",
+        "slim/psr7": "^1.7"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": { "App\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Tests\\": "tests/" }
+    },
+    "scripts": {
+        "start": "@php -S localhost:8000 -t public",
+        "test": "@php vendor/bin/phpunit"
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.1.0"
+        }
+    }
+}
