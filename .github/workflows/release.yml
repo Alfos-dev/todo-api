@@ -41,7 +41,7 @@ jobs:
         run: |
           rm -rf dist
           mkdir -p dist/database
-          cp -a public src templates vendor dist/
+          cp -a public src templates docs vendor dist/
           cp composer.json composer.lock README.md LICENSE install.sh start.sh dist/
           touch dist/database/.gitkeep
           tar -czf todo-api.tar.gz -C dist .

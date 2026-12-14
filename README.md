@@ -8,6 +8,10 @@ API REST de lista de tarefas com **prioridades** e **filtros**, feita com PHP 8.
 
 Exercita: rotas REST, códigos HTTP (200, 201, 400, 404, 405), validação de payload JSON, filtros por query string e respostas padronizadas em JSON.
 
+## Documentação
+
+- [Arquitetura e implementação](docs/ARQUITETURA.md): camadas, fluxo de requisições, modelo de dados, contrato REST, decisões técnicas, instalação, release e operação.
+
 ## Instalação rápida (recomendada)
 
 Requisitos:
@@ -184,6 +188,7 @@ O projeto inclui:
 ```
 install.sh                 # instalador via curl
 start.sh                   # inicia o servidor e a interface
+docs/ARQUITETURA.md        # documentação técnica
 public/
   index.php                # ponto de entrada da API
   favicon.svg
